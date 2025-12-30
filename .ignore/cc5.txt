@@ -35,5 +35,230 @@
 ● The project is not a git repository yet. I need to initialize it first before creating a worktree.
 
 ● Bash(cd "C:/Users/simon/Downloads/SAGA_discover_ai" && git init)
+  ⎿  Initialized empty Git repository in C:/Users/simon/Downloads/SAGA_discover_ai/.git/
+
+● Read(.gitignore)
+  ⎿  Read 1 line
+
+● Update(.gitignore)
+  ⎿  Error: File has been unexpectedly modified. Read it again before attempting to write it.
+
+● Read(.gitignore)
+  ⎿  Read 1 line
+
+● Update(.gitignore)
+  ⎿  Error: File has been unexpectedly modified. Read it again before attempting to write it.
+
+● Write(.gitignore)
+  ⎿  Error writing file
+
+● Bash(cat "C:/Users/simon/Downloads/SAGA_discover_ai/.gitignore")
+  ⎿  .ignore/
+
+● Bash(cd "C:/Users/simon/Downloads/SAGA_discover_ai" && cat >> .gitignore << 'EOF'
+      .worktrees/…)
+  ⎿  (No content)
+
+● Bash(cd "C:/Users/simon/Downloads/SAGA_discover_ai" && cat .gitignore && echo "---" && git add -A && git status)
+  ⎿  .ignore/.worktrees/
+     __pycache__/
+     *.pyc
+     … +38 lines (ctrl+o to expand)
+
+● Bash(cd "C:/Users/simon/Downloads/SAGA_discover_ai" && printf
+      '.ignore/\n.worktrees/\n__pycache__/\n*.pyc\n.env\n.venv/\nvenv/\n*.egg-info/\ndist/\nbuild/\n' > .giti…)
+  ⎿  .ignore/
+     .worktrees/
+     __pycache__/
+     … +7 lines (ctrl+o to expand)
+
+● Bash(cd "C:/Users/simon/Downloads/SAGA_discover_ai" && git add -A && git commit -m "chore: initial project setup with
+       SAGA research docs and implementation plan…)
+  ⎿  [main (root-commit) 7f8d814] chore: initial project setup with SAGA research docs and implementation plan
+      15 files changed, 5585 insertions(+)
+      create mode 100644 .gitignore
+     … +16 lines (ctrl+o to expand)
+  ⎿  Interrupted · What should Claude do instead?
+
+> please continue
+
+  Bash(cd "C:/Users/simon/Downloads/SAGA_discover_ai" && git check-ignore -v .worktrees && echo "---IGNORED---" || echo
+       "---NOT IGNORED---")
   ⎿  Running…
-     ctrl+b to run in background
+
+* Meandering… (esc to interrupt · thought for 1s)
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ bypass permissions on (shift+tab to cycle)
+
+● Now creating the worktree:
+
+● Bash(cd "C:/Users/simon/Downloads/SAGA_discover_ai" && git worktree add .worktrees/saga-lite -b feature/saga-lite)
+  ⎿  HEAD is now at 7f8d814 chore: initial project setup with SAGA research docs and implementation plan
+     Preparing worktree (new branch 'feature/saga-lite')
+
+● Bash(cd "C:/Users/simon/Downloads/SAGA_discover_ai/.worktrees/saga-lite" && pwd && ls -la)
+  ⎿  /c/Users/simon/Downloads/SAGA_discover_ai/.worktrees/saga-lite
+     total 14
+     drwxr-xr-x 1 simon 197609  0 Dec 30 12:27 .
+     … +5 lines (ctrl+o to expand)
+
+● Worktree ready!
+
+  Location: C:\Users\simon\Downloads\SAGA_discover_ai\.worktrees\saga-lite
+  Branch:   feature/saga-lite
+
+  ---
+  Next Steps - Open New Terminal
+
+  1. Open a new terminal window (keep this one open if you want)
+
+  2. Navigate to worktree:
+  cd "C:/Users/simon/Downloads/SAGA_discover_ai/.worktrees/saga-lite"
+
+  3. Start Claude Code:
+  claude
+
+  4. Tell Claude to execute the plan:
+  Execute the implementation plan at docs/plans/2025-12-30-saga-lite-implementation.md
+
+  ---
+  Claude will then:
+  - Run tasks in batches (4 checkpoints total)
+  - Pause for your approval at each checkpoint
+  - Build the complete SAGA-Lite framework
+
+  Your time commitment: ~10-15 minutes (mostly waiting, typing y at checkpoints)
+
+  ---
+  When complete, return here and I'll help you merge the branch back to main.
+
+> Please explain to  me  how parallelism is achieved with .worktrees/saga-lite. Please explain which subagent is
+working where and what each subagent does.
+
+✢ 
+
+
+> Please explain to  me  how parallelism is achieved with .worktrees/saga-lite. Please explain which subagent is
+working where and what each subagent does.
+
+● Great question - let me clarify this because the naming can be misleading.
+
+  Clarification: "Parallel Session" ≠ Parallel Subagents
+
+  The worktree approach does NOT use parallel subagents. The word "parallel" refers to YOU being able to work in parallel (doing other things) while Claude works in the worktree.
+
+  ┌─────────────────────────────────────────────────────────────────┐
+  │                    WHAT ACTUALLY HAPPENS                         │
+  ├─────────────────────────────────────────────────────────────────┤
+  │                                                                  │
+  │  YOUR TERMINAL 1 (Current)     YOUR TERMINAL 2 (New)            │
+  │  ══════════════════════════    ══════════════════════════════   │
+  │                                                                  │
+  │  This Claude session           A DIFFERENT Claude session       │
+  │  (me, talking to you now)      (new instance, fresh context)    │
+  │                                                                  │
+  │  Working in:                   Working in:                      │
+  │  SAGA_discover_ai/             SAGA_discover_ai/.worktrees/     │
+  │                                saga-lite/                       │
+  │                                                                  │
+  │  [Idle - waiting for you]      [Executes tasks 1→2→3→...→16]   │
+  │                                [SEQUENTIALLY, not parallel]     │
+  │                                                                  │
+  └─────────────────────────────────────────────────────────────────┘
+
+  The Two Execution Approaches Compared
+
+  Approach 1: Subagent-Driven (THIS session)
+
+  ┌─────────────────────────────────────────────────────────────────┐
+  │  THIS SESSION (One Claude instance spawning subagents)          │
+  │                                                                  │
+  │  Me (Parent Claude)                                             │
+  │    │                                                            │
+  │    ├──► Spawn Subagent 1 ──► Task 1 ──► Return ──► [Review]    │
+  │    ├──► Spawn Subagent 2 ──► Task 2 ──► Return ──► [Review]    │
+  │    ├──► Spawn Subagent 3 ──► Task 3 ──► Return ──► [Review]    │
+  │    └──► ... (16 subagents, one at a time)                      │
+  │                                                                  │
+  │  Each subagent: Fresh context, executes ONE task, returns      │
+  │  Tasks run: SEQUENTIALLY (one after another)                   │
+  │  You see: Every task result, review each one                   │
+  └─────────────────────────────────────────────────────────────────┘
+
+  Approach 2: Worktree (NEW session, no subagents)
+
+  ┌─────────────────────────────────────────────────────────────────┐
+  │  NEW SESSION (Single Claude instance, no subagents)            │
+  │                                                                  │
+  │  New Claude Instance                                            │
+  │    │                                                            │
+  │    ├──► Task 1 ──► Task 2 ──► Task 3 ──► Task 4 ──► [CHECKPOINT]│
+  │    ├──► Task 5 ──► Task 6 ──► Task 7 ──► Task 8 ──► [CHECKPOINT]│
+  │    ├──► Task 9 ──► ... ──► Task 13 ──► [CHECKPOINT]            │
+  │    └──► Task 14 ──► Task 15 ──► Task 16 ──► [COMPLETE]         │
+  │                                                                  │
+  │  NO subagents - one Claude does all tasks directly             │
+  │  Tasks run: SEQUENTIALLY (one after another)                   │
+  │  You see: Batch results at checkpoints                         │
+  └─────────────────────────────────────────────────────────────────┘
+
+  Why Worktree is Faster (Not Because of Parallelism)
+
+  | Factor            | Subagent-Driven           | Worktree Session           |
+  |-------------------|---------------------------|----------------------------|
+  | Subagent overhead | Spawn/terminate 16 times  | None                       |
+  | Review pauses     | 16 pauses (every task)    | 4 pauses (checkpoints)     |
+  | Context passing   | Re-explain task each time | Reads plan once, remembers |
+  | Your interaction  | 16+ responses needed      | 4 responses needed         |
+
+  Speed comes from fewer interruptions, not parallelism.
+
+  Where Is True Parallelism Possible?
+
+  True parallelism (multiple things running simultaneously) happens when:
+
+  ┌─────────────────────────────────────────────────────────────────┐
+  │  TRUE PARALLELISM (Multiple independent subagents)              │
+  │                                                                  │
+  │  Parent Claude                                                  │
+  │    │                                                            │
+  │    ├──► Subagent A ──► Task: "Build LLM providers" ────────┐   │
+  │    ├──► Subagent B ──► Task: "Build config system" ────────┤   │
+  │    └──► Subagent C ──► Task: "Build CLI skeleton"  ────────┤   │
+  │                                                      ▼          │
+  │                                            [All run at once]    │
+  │                                            [Return together]    │
+  │                                                                  │
+  │  Only works when tasks are INDEPENDENT (no dependencies)        │
+  └─────────────────────────────────────────────────────────────────┘
+
+  Our SAGA-Lite plan has dependencies:
+  - Task 3 (Anthropic provider) depends on Task 2 (base class)
+  - Task 10 (Planner agent) depends on Task 9 (base agent)
+  - etc.
+
+  So true parallelism isn't possible for most tasks.
+
+  Summary
+
+  | Concept            | What It Means                                                          |
+  |--------------------|------------------------------------------------------------------------|
+  | Worktree           | Isolated git folder + branch (for safe experimentation)                |
+  | "Parallel Session" | YOU can do other things while Claude works                             |
+  | Subagent           | A fresh Claude instance spawned for a specific task                    |
+  | True parallelism   | Multiple subagents running simultaneously (only for independent tasks) |
+
+  The worktree approach uses ONE Claude session executing tasks SEQUENTIALLY, just with fewer interruptions than the subagent approach.
+
+  Would you like me to add this explanation to the documentation?
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> yes add it to the documentation                                                                               ↵ send
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ bypass permissions on (shift+tab to cycle)
+
+
+

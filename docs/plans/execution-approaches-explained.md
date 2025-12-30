@@ -470,6 +470,123 @@ Between checkpoints, you can:
 
 ---
 
+## Common Misconception: "Parallel" Does Not Mean Parallel Execution
+
+**Important clarification:** The term "Parallel Session" in the worktree approach does NOT mean tasks run in parallel. It means YOU can work in parallel (doing other things) while Claude works in the worktree.
+
+### What Actually Happens in Each Approach
+
+**Approach 1: Subagent-Driven (One session spawning subagents)**
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│  THIS SESSION (One Claude instance spawning subagents)          │
+│                                                                  │
+│  Parent Claude                                                  │
+│    │                                                            │
+│    ├──► Spawn Subagent 1 ──► Task 1 ──► Return ──► [Review]    │
+│    ├──► Spawn Subagent 2 ──► Task 2 ──► Return ──► [Review]    │
+│    ├──► Spawn Subagent 3 ──► Task 3 ──► Return ──► [Review]    │
+│    └──► ... (16 subagents, one at a time)                      │
+│                                                                  │
+│  Each subagent: Fresh context, executes ONE task, returns      │
+│  Tasks run: SEQUENTIALLY (one after another)                   │
+│  You see: Every task result, review each one                   │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+**Approach 2: Worktree (New session, NO subagents)**
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│  NEW SESSION (Single Claude instance, no subagents)            │
+│                                                                  │
+│  New Claude Instance                                            │
+│    │                                                            │
+│    ├──► Task 1 ──► Task 2 ──► Task 3 ──► Task 4 ──► [CHECKPOINT]│
+│    ├──► Task 5 ──► Task 6 ──► Task 7 ──► Task 8 ──► [CHECKPOINT]│
+│    ├──► Task 9 ──► ... ──► Task 13 ──► [CHECKPOINT]            │
+│    └──► Task 14 ──► Task 15 ──► Task 16 ──► [COMPLETE]         │
+│                                                                  │
+│  NO subagents - one Claude does all tasks directly             │
+│  Tasks run: SEQUENTIALLY (one after another)                   │
+│  You see: Batch results at checkpoints                         │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### Why Worktree is Faster (Not Because of Parallelism)
+
+| Factor | Subagent-Driven | Worktree Session |
+|--------|-----------------|------------------|
+| **Subagent overhead** | Spawn/terminate 16 times | None |
+| **Review pauses** | 16 pauses (every task) | 4 pauses (checkpoints) |
+| **Context passing** | Re-explain task each time | Reads plan once, remembers |
+| **Your interaction** | 16+ responses needed | 4 responses needed |
+
+**Speed comes from fewer interruptions, not parallelism.**
+
+### Where Is True Parallelism Possible?
+
+True parallelism (multiple things running simultaneously) happens only when tasks are completely independent:
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│  TRUE PARALLELISM (Multiple independent subagents)              │
+│                                                                  │
+│  Parent Claude                                                  │
+│    │                                                            │
+│    ├──► Subagent A ──► Task: "Build LLM providers" ────────┐   │
+│    ├──► Subagent B ──► Task: "Build config system" ────────┤   │
+│    └──► Subagent C ──► Task: "Build CLI skeleton"  ────────┤   │
+│                                                      ▼          │
+│                                            [All run at once]    │
+│                                            [Return together]    │
+│                                                                  │
+│  Only works when tasks are INDEPENDENT (no dependencies)        │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+**Most implementation plans have dependencies:**
+- Task 3 (Anthropic provider) depends on Task 2 (base class)
+- Task 10 (Planner agent) depends on Task 9 (base agent)
+
+So true parallelism isn't possible for most sequential implementation tasks.
+
+### Terminology Summary
+
+| Term | What It Actually Means |
+|------|------------------------|
+| **Worktree** | Isolated git folder + branch (for safe experimentation) |
+| **"Parallel Session"** | YOU can do other things while Claude works (not parallel tasks) |
+| **Subagent** | A fresh Claude instance spawned for a specific task |
+| **True parallelism** | Multiple subagents running simultaneously (only for independent tasks) |
+
+### Visual: The Two Terminals
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    WHAT ACTUALLY HAPPENS                         │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│  YOUR TERMINAL 1 (Original)    YOUR TERMINAL 2 (Worktree)       │
+│  ═══════════════════════════   ═══════════════════════════════  │
+│                                                                  │
+│  This Claude session           A DIFFERENT Claude session       │
+│  (the one you started with)    (new instance, fresh context)    │
+│                                                                  │
+│  Working in:                   Working in:                      │
+│  /project/                     /project/.worktrees/feature/     │
+│                                                                  │
+│  [Idle - or you do other       [Executes tasks 1→2→3→...→16]   │
+│   work here]                   [SEQUENTIALLY, not parallel]     │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+The "parallel" is about YOUR freedom to multitask, not about Claude running tasks in parallel.
+
+---
+
 ## References
 
 - **Subagent skill:** `superpowers:subagent-driven-development`
