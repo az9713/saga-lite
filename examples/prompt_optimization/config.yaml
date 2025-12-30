@@ -1,0 +1,9 @@
+# examples/prompt_optimization/config.yaml
+mode: autopilot
+max_iterations: 3
+population_size: 5
+
+llm:
+  default:
+    provider: anthropic
+    model: claude-sonnet-4-20250514

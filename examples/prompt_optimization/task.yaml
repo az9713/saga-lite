@@ -1,0 +1,18 @@
+# examples/prompt_optimization/task.yaml
+goal: |
+  Optimize a prompt for classifying customer feedback as positive or negative.
+  The prompt should be clear, handle edge cases, and produce consistent single-word outputs.
+
+initial_solution: "Classify this text as positive or negative: {text}"
+
+test_cases:
+  - input: "Great product, love it!"
+    expected: "positive"
+  - input: "Terrible, waste of money"
+    expected: "negative"
+  - input: "It's okay I guess"
+    expected: "negative"
+  - input: "Not bad, not great either"
+    expected: "negative"
+  - input: "Exceeded my expectations!"
+    expected: "positive"
