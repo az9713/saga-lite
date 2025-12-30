@@ -1,0 +1,143 @@
+
+https://www.youtube.com/watch?v=-Tz_FWVYgnM&t=14s
+
+
+Transcript
+
+
+0:00
+Let's talk about building private agentic flows. Now, these aren't just chatbots. These are agents
+0:05
+that can reason, take action and still keep your data completely private. Let's explore what
+0:10
+private actually means and why it's incredibly important for building with AI. So let's imagine
+0:17
+we are healthcare developers, right? We wanna use AI to summarize medical docs or craft an email
+0:23
+based on a patient's recent visit. We can take those docs and we can take our notes, and we can
+0:28
+send them to a consumer-facing web application that fronts one of the big gen AI platforms and
+0:34
+get back really decent results. Now, obviously do not do this, but there is
+0:41
+another huge problem besides the obvious. You'd be sending protected healthcare info to a third
+0:47
+party without proper safeguards, violating HIPAA. And you really don't want to do that.
+0:54
+And if you're in finance, legal or defense, just like healthcare, these public API endpoints are
+1:00
+usually off the table. Agentic AI is incredible, but if you're working with sensitive data,
+1:05
+consumer-facing LLMs and public APIs are a deal breaker due to the privacy concerns. So, how
+1:12
+exactly do we use the power of agentic AI in these applications? The answer is private agentic
+1:19
+flows where the agents that act on your behalf are keeping your data behind your firewall. In the
+1:25
+next few minutes, I will tell you what makes an agent private. Some of the architecture behind
+1:29
+these systems, and maybe a few practical steps to start building your own private agents. Let's
+1:35
+first quickly go over what we mean by agentic AI. The LLMs of the past, and realistically, that's
+1:41
+like last year, were fundamentally reactive and relatively simple. You ask a question and they
+1:46
+respond. But now we have agents and they can reason. They can act on your
+1:52
+behalf. They can do all these complex tasks. But if you're still using
+1:59
+LLMs that are connected to the public cloud, you cannot work with
+2:06
+sensitive data. So what is a private agentic flow? Let's think of it in three layers. Our
+2:13
+first layer is gonna be the foundation layer. And this is where our LLMs would run, right? It
+2:20
+doesn't matter if it's closed source or open source. It just matters where they run. Your model
+2:24
+must run entirely on your infrastructure, whether on prem or in your private cloud environment. Then
+2:30
+there's the augmentation layer. And this is where we can have our RAG or we could have our VectorDB
+2:36
+or we can have our fine-tuned adapters. Your agent retrieves info from your private knowledge
+2:41
+bases or your document repositories to ground its responses with your specific and private data.
+2:48
+And finally, we have our action layer, right? Now this is where the tools and the APIs that your
+2:55
+agent needs to use in order to function will live. So, when it makes a call to your DB or when it
+3:02
+does anything or creates any kind of information that it needs for you, this is where it's gonna
+3:07
+live. But just because we're behind a firewall does not remove all potential risks.
+3:13
+Right? Think about when you fine tune an LLM and you're using private data. That information is
+3:20
+embedded into your model. So even though your model is private and behind your firewall, that
+3:27
+data that's inside there, if someone gets access, they could potentially extract it. Next, and this
+3:33
+is a big one, is regulations, right? GDPR, HIPAA they each have different requirements.
+3:40
+Compliance with requests to remove personal data is a pretty complex task when data is embedded in
+3:45
+a model. There are some techniques that can extract it and remove it, but they are imperfect
+3:50
+and they are still evolving. And finally, we have insider threats, right? And it's not
+3:57
+necessarily that someone's trying to do something bad, but they might misuse the system or
+4:02
+accidentally expose data. So how can we resolve this? First,
+4:09
+the data that we're training the model on, you can anonymize it, right? That's big. You just scrub any
+4:15
+PII before it ever touches your LLM. Replace names with tokens or hashes. Remove identifiers. Strip
+4:22
+out anything that could trace back to a real person. Make your data anonymous from the get go.
+4:27
+Second, access control. Implement strong access controls. Not every single
+4:34
+person needs ta to touch your system, right? Log every prompt. Log every
+4:41
+interaction, every query, every retrieval. This will create compliance trails and ensure only those
+4:47
+who absolutely need to touch the data can touch the data. And finally, data minimization. Only give
+4:54
+your agents access to the minimum data they need for their specific tasks. Don't give your
+5:00
+appointment scheduling agent access to full medical histories when it only needs the patients
+5:05
+names and when they're when they're available. So this isn't just theoretical. Devs are building
+5:11
+these private agents in the most regulated industries on earth. Like we mentioned before,
+5:16
+healthcare, right? Developers in healthcare are building agents to help doctors summarize patient
+5:22
+histories, craft emails, track statuses. The agent retrieves data from electronic health records and
+5:28
+references medical research. But the data never leaves the network. And then we have
+5:35
+financial services. Teams at banks are building their agents for fraud detection customer service
+5:42
+where they analyze transactions, flag anomalies, use customer data, and that all must stay within
+5:48
+their secure infrastructure. And then we have legal.
+5:57
+Developers at law firms are building agents to search case law, draft contracts and identify
+6:02
+relevant precedents from private case databases. And once again, it stays within their network.
+6:09
+And finally, and probably the most regulated, is gov and defense, right? If you're
+6:15
+working with intelligence or defense, you need these agents to analyze classified documents or
+6:21
+connect dots across data sources. And consumer LLM services aren't even considered. Private agentic
+6:28
+systems are the only option here. Now, these developers and teams know the value of agents, and
+6:33
+they had to find a way to implement them. Private agentic flows are a necessity if you're
+6:39
+building applications that handle sensitive data. And as AI becomes more integrated into sensitive
+6:44
+and critical workflows, the questions will not be should we go private? But rather, how quickly can
+6:50
+we get there?

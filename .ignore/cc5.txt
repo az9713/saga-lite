@@ -1,0 +1,39 @@
+
+● Added the clarification section at the beginning of the document. It now clearly explains:
+
+  1. Development Phase - Using Subagent-Driven or Git Worktree to BUILD SAGA-Lite (what this document covers)
+  2. Usage Phase - End users simply run saga run config.yaml (no worktrees or subagents involved)
+
+  The document now has proper context before diving into the technical details of each approach.
+
+  Ready to proceed with implementation when you've chosen an approach.
+
+> Proceed with implement with the git worktree approach.
+
+✽ Forming… (esc to interrupt)
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+> 
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ bypa
+
+
+> Proceed with implement with the git worktree approach.
+
+● /superpowers:using-git-worktrees
+
+● I'm using the using-git-worktrees skill to set up an isolated workspace.
+
+● Bash(cd "C:/Users/simon/Downloads/SAGA_discover_ai" && git status 2>&1 || echo "NOT_A_GIT_REPO")
+  ⎿  fatal: not a git repository (or any of the parent directories): .git
+     NOT_A_GIT_REPO
+
+● Bash(cd "C:/Users/simon/Downloads/SAGA_discover_ai" && ls -d .worktrees 2>/dev/null || ls -d worktrees 2>/dev/null ||
+       echo "NO_WORKTREE_DIR")
+  ⎿  NO_WORKTREE_DIR
+
+● The project is not a git repository yet. I need to initialize it first before creating a worktree.
+
+● Bash(cd "C:/Users/simon/Downloads/SAGA_discover_ai" && git init)
+  ⎿  Running…
+     ctrl+b to run in background
