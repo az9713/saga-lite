@@ -262,3 +262,216 @@ working where and what each subagent does.
 
 
 
+> yes add it to the documentation
+
+● Read(docs\plans\execution-approaches-explained.md)
+  ⎿  Read 79 lines
+
+● Update(docs\plans\execution-approaches-explained.md)
+  ⎿  Added 117 lines
+      470
+      471  ---
+      472
+      473 +## Common Misconception: "Parallel" Does Not Mean Parallel Execution
+      474 +
+      475 +**Important clarification:** The term "Parallel Session" in the worktree approach does NOT mean tasks run in parallel. It means
+          + YOU can work in parallel (doing other things) while Claude works in the worktree.
+      476 +
+      477 +### What Actually Happens in Each Approach
+      478 +
+      479 +**Approach 1: Subagent-Driven (One session spawning subagents)**
+      480 +
+      481 +```
+      482 +┌─────────────────────────────────────────────────────────────────┐
+      483 +│  THIS SESSION (One Claude instance spawning subagents)          │
+      484 +│                                                                  │
+      485 +│  Parent Claude                                                  │
+      486 +│    │                                                            │
+      487 +│    ├──► Spawn Subagent 1 ──► Task 1 ──► Return ──► [Review]    │
+      488 +│    ├──► Spawn Subagent 2 ──► Task 2 ──► Return ──► [Review]    │
+      489 +│    ├──► Spawn Subagent 3 ──► Task 3 ──► Return ──► [Review]    │
+      490 +│    └──► ... (16 subagents, one at a time)                      │
+      491 +│                                                                  │
+      492 +│  Each subagent: Fresh context, executes ONE task, returns      │
+      493 +│  Tasks run: SEQUENTIALLY (one after another)                   │
+      494 +│  You see: Every task result, review each one                   │
+      495 +└─────────────────────────────────────────────────────────────────┘
+      496 +```
+      497 +
+      498 +**Approach 2: Worktree (New session, NO subagents)**
+      499 +
+      500 +```
+      501 +┌─────────────────────────────────────────────────────────────────┐
+      502 +│  NEW SESSION (Single Claude instance, no subagents)            │
+      503 +│                                                                  │
+      504 +│  New Claude Instance                                            │
+      505 +│    │                                                            │
+      506 +│    ├──► Task 1 ──► Task 2 ──► Task 3 ──► Task 4 ──► [CHECKPOINT]│
+      507 +│    ├──► Task 5 ──► Task 6 ──► Task 7 ──► Task 8 ──► [CHECKPOINT]│
+      508 +│    ├──► Task 9 ──► ... ──► Task 13 ──► [CHECKPOINT]            │
+      509 +│    └──► Task 14 ──► Task 15 ──► Task 16 ──► [COMPLETE]         │
+      510 +│                                                                  │
+      511 +│  NO subagents - one Claude does all tasks directly             │
+      512 +│  Tasks run: SEQUENTIALLY (one after another)                   │
+      513 +│  You see: Batch results at checkpoints                         │
+      514 +└─────────────────────────────────────────────────────────────────┘
+      515 +```
+      516 +
+      517 +### Why Worktree is Faster (Not Because of Parallelism)
+      518 +
+      519 +| Factor | Subagent-Driven | Worktree Session |
+      520 +|--------|-----------------|------------------|
+      521 +| **Subagent overhead** | Spawn/terminate 16 times | None |
+      522 +| **Review pauses** | 16 pauses (every task) | 4 pauses (checkpoints) |
+      523 +| **Context passing** | Re-explain task each time | Reads plan once, remembers |
+      524 +| **Your interaction** | 16+ responses needed | 4 responses needed |
+      525 +
+      526 +**Speed comes from fewer interruptions, not parallelism.**
+      527 +
+      528 +### Where Is True Parallelism Possible?
+      529 +
+      530 +True parallelism (multiple things running simultaneously) happens only when tasks are completely independent:
+      531 +
+      532 +```
+      533 +┌─────────────────────────────────────────────────────────────────┐
+      534 +│  TRUE PARALLELISM (Multiple independent subagents)              │
+      535 +│                                                                  │
+      536 +│  Parent Claude                                                  │
+      537 +│    │                                                            │
+      538 +│    ├──► Subagent A ──► Task: "Build LLM providers" ────────┐   │
+      539 +│    ├──► Subagent B ──► Task: "Build config system" ────────┤   │
+      540 +│    └──► Subagent C ──► Task: "Build CLI skeleton"  ────────┤   │
+      541 +│                                                      ▼          │
+      542 +│                                            [All run at once]    │
+      543 +│                                            [Return together]    │
+      544 +│                                                                  │
+      545 +│  Only works when tasks are INDEPENDENT (no dependencies)        │
+      546 +└─────────────────────────────────────────────────────────────────┘
+      547 +```
+      548 +
+      549 +**Most implementation plans have dependencies:**
+      550 +- Task 3 (Anthropic provider) depends on Task 2 (base class)
+      551 +- Task 10 (Planner agent) depends on Task 9 (base agent)
+      552 +
+      553 +So true parallelism isn't possible for most sequential implementation tasks.
+      554 +
+      555 +### Terminology Summary
+      556 +
+      557 +| Term | What It Actually Means |
+      558 +|------|------------------------|
+      559 +| **Worktree** | Isolated git folder + branch (for safe experimentation) |
+      560 +| **"Parallel Session"** | YOU can do other things while Claude works (not parallel tasks) |
+      561 +| **Subagent** | A fresh Claude instance spawned for a specific task |
+      562 +| **True parallelism** | Multiple subagents running simultaneously (only for independent tasks) |
+      563 +
+      564 +### Visual: The Two Terminals
+      565 +
+      566 +```
+      567 +┌─────────────────────────────────────────────────────────────────┐
+      568 +│                    WHAT ACTUALLY HAPPENS                         │
+      569 +├─────────────────────────────────────────────────────────────────┤
+      570 +│                                                                  │
+      571 +│  YOUR TERMINAL 1 (Original)    YOUR TERMINAL 2 (Worktree)       │
+      572 +│  ═══════════════════════════   ═══════════════════════════════  │
+      573 +│                                                                  │
+      574 +│  This Claude session           A DIFFERENT Claude session       │
+      575 +│  (the one you started with)    (new instance, fresh context)    │
+      576 +│                                                                  │
+      577 +│  Working in:                   Working in:                      │
+      578 +│  /project/                     /project/.worktrees/feature/     │
+      579 +│                                                                  │
+      580 +│  [Idle - or you do other       [Executes tasks 1→2→3→...→16]   │
+      581 +│   work here]                   [SEQUENTIALLY, not parallel]     │
+      582 +│                                                                  │
+      583 +└─────────────────────────────────────────────────────────────────┘
+      584 +```
+      585 +
+      586 +The "parallel" is about YOUR freedom to multitask, not about Claude running tasks in parallel.
+      587 +
+      588 +---
+      589 +
+      590  ## References
+      591
+      592  - **Subagent skill:** `superpowers:subagent-driven-development`
+
+● Added the parallelism clarification section to the documentation. Let me also commit this update:
+
+● Bash(cd "C:/Users/simon/Downloads/SAGA_discover_ai" && git add -A && git status)
+  ⎿  On branch main
+     Changes to be committed:
+       (use "git restore --staged <file>..." to unstage)
+     … +3 lines (ctrl+o to expand)
+
+
+● Bash(cd "C:/Users/simon/Downloads/SAGA_discover_ai" && git add -A && git status)
+  ⎿  On branch main
+     Changes to be committed:
+       (use "git restore --staged <file>..." to unstage)
+     … +3 lines (ctrl+o to expand)
+
+● Bash(cd "C:/Users/simon/Downloads/SAGA_discover_ai" && git commit -m "docs: add parallelism clarification and detailed involvement guide…)
+  ⎿  [main c6f60b6] docs: add parallelism clarification and detailed involvement guide
+      2 files changed, 343 insertions(+), 1 deletion(-)
+
+● Done. Documentation updated and committed.
+
+  ---
+  Ready to Start Implementation
+
+  The worktree is set up and waiting. To begin:
+
+  1. Open a new terminal
+
+  2. Run these commands:
+  cd "C:/Users/simon/Downloads/SAGA_discover_ai/.worktrees/saga-lite"
+  claude
+
+  3. Tell the new Claude session:
+  Execute the implementation plan at docs/plans/2025-12-30-saga-lite-implementation.md
+
+  The new Claude will execute all 16 tasks sequentially, pausing at 4 checkpoints for your approval.
+
+
+
+
+
+### gitbash2
+Open a new gitbash
+simon@Simon_laptop MINGW64 ~
+$ cd Downloads/SAGA_discover_ai/.worktrees/saga-lite/
+
+simon@Simon_laptop MINGW64 ~/Downloads/SAGA_discover_ai/.worktrees/saga-lite (feature/saga-lite)
+$ claude-yolo --chrome
+>  Execute the implementation plan at docs/plans/2025-12-30-saga-lite-implementation.md
+
+
+
+> In the current session (right here), is there anything related to the implementation plan that I should do ?
+
+● No, nothing to do here for the implementation.
+
+  This session's role is complete:
+
+  | Task                                 | Status  |
+  |--------------------------------------|---------|
+  | Design SAGA-Lite architecture        | ✅ Done |
+  | Write implementation plan (16 tasks) | ✅ Done |
+  | Write execution documentation        | ✅ Done |
+  | Initialize git repo                  | ✅ Done |
+  | Create worktree                      | ✅ Done |
+
+  ---
+  This session can now:
+  - Stay idle (do nothing)
+  - Be closed
+  - Be used for other work
+
+  ---
+  After implementation completes (in the worktree session), come back here to merge:
+
+  cd "C:/Users/simon/Downloads/SAGA_discover_ai"
+  git merge feature/saga-lite
+
+  That's the only future action needed in the main repo.
+
+

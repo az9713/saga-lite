@@ -4,6 +4,49 @@ This document explains two approaches for executing implementation plans in Clau
 
 ---
 
+## Prerequisites: Claude Code and Superpowers Plugin
+
+These execution approaches require:
+
+### Claude Code
+
+[Claude Code](https://claude.com/claude-code) is Anthropic's official CLI tool for AI-assisted software development.
+
+```bash
+# Install Claude Code (if not already installed)
+npm install -g @anthropic-ai/claude-code
+
+# Start a session
+claude
+```
+
+### Superpowers Plugin
+
+[Superpowers](https://github.com/obra/superpowers) is a plugin that adds structured development workflows ("skills") to Claude Code.
+
+**Installation:**
+```bash
+# In Claude Code, install the plugin
+/install-plugin superpowers
+```
+
+**Skills used in these approaches:**
+
+| Skill | Purpose | Used In |
+|-------|---------|---------|
+| `superpowers:brainstorming` | Explore requirements before coding | Both approaches |
+| `superpowers:writing-plans` | Create bite-sized implementation plans | Both approaches |
+| `superpowers:using-git-worktrees` | Create isolated development workspaces | Worktree approach |
+| `superpowers:executing-plans` | Execute plans with checkpoint reviews | Worktree approach |
+| `superpowers:subagent-driven-development` | Dispatch tasks to fresh Claude instances | Subagent approach |
+
+**How skills work:**
+- Skills are markdown files with instructions
+- When invoked, Claude follows the skill's workflow
+- Skills ensure consistent, structured development practices
+
+---
+
 ## Important: Development vs Usage Context
 
 **These execution approaches are for BUILDING software, not for USING it.**
@@ -589,6 +632,23 @@ The "parallel" is about YOUR freedom to multitask, not about Claude running task
 
 ## References
 
-- **Subagent skill:** `superpowers:subagent-driven-development`
-- **Worktree skill:** `superpowers:using-git-worktrees`
-- **Plan execution skill:** `superpowers:executing-plans`
+### Tools
+
+- **Claude Code:** https://claude.com/claude-code - Anthropic's CLI for AI-assisted development
+- **Superpowers Plugin:** https://github.com/obra/superpowers - Structured workflow skills for Claude Code
+
+### Superpowers Skills Used
+
+| Skill | Description |
+|-------|-------------|
+| `superpowers:brainstorming` | Explore requirements and design before coding |
+| `superpowers:writing-plans` | Create detailed, bite-sized implementation plans |
+| `superpowers:using-git-worktrees` | Create isolated development workspaces |
+| `superpowers:executing-plans` | Execute plans with checkpoint reviews |
+| `superpowers:subagent-driven-development` | Dispatch tasks to fresh Claude instances |
+
+### Related Documentation
+
+- [Development Guide](../DEVELOPMENT_GUIDE.md) - Complete development workflow explanation
+- [Glossary](../GLOSSARY.md) - Terms explained for traditional programmers
+- [Architecture](../ARCHITECTURE.md) - Technical deep-dive into SAGA-Lite
