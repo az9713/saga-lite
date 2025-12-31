@@ -1,5 +1,7 @@
 # SAGA-Lite
 
+> **Note:** This project is under active development. APIs and features may change.
+
 A multi-agent goal-evolving framework for code and prompt optimization, inspired by the [SAGA (Scientific Autonomous Goal-evolving Agent)](https://arxiv.org/pdf/2512.21782) research paper.
 
 ## What is SAGA-Lite?
