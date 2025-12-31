@@ -13,7 +13,7 @@ This guide will help you install SAGA-Lite and run your first optimization task.
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-org/saga-lite.git
+git clone https://github.com/az9713/saga-lite.git
 cd saga-lite
 ```
 
