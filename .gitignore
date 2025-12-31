@@ -8,3 +8,7 @@ venv/
 *.egg-info/
 dist/
 build/
+
+# Ignore non-markdown docs
+docs/*.pdf
+docs/*.txt
