@@ -39,6 +39,7 @@ claude
 | `superpowers:using-git-worktrees` | Create isolated development workspaces | Worktree approach |
 | `superpowers:executing-plans` | Execute plans with checkpoint reviews | Worktree approach |
 | `superpowers:subagent-driven-development` | Dispatch tasks to fresh Claude instances | Subagent approach |
+| `superpowers:finishing-a-development-branch` | Guide completion (merge, PR, or cleanup) | Both approaches |
 
 **How skills work:**
 - Skills are markdown files with instructions
@@ -646,6 +647,7 @@ The "parallel" is about YOUR freedom to multitask, not about Claude running task
 | `superpowers:using-git-worktrees` | Create isolated development workspaces |
 | `superpowers:executing-plans` | Execute plans with checkpoint reviews |
 | `superpowers:subagent-driven-development` | Dispatch tasks to fresh Claude instances |
+| `superpowers:finishing-a-development-branch` | Guide completion: merge, PR, or cleanup |
 
 ### Related Documentation
 

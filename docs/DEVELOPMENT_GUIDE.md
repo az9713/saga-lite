@@ -50,6 +50,7 @@ SAGA-Lite was built using **AI-assisted development** with Claude Code. This isn
 | `superpowers:executing-plans` | Execute plans with checkpoint reviews |
 | `superpowers:using-git-worktrees` | Create isolated development environments |
 | `superpowers:subagent-driven-development` | Dispatch tasks to fresh Claude instances |
+| `superpowers:finishing-a-development-branch` | Guide completion (merge, PR, or cleanup) |
 
 ### Git Worktrees
 
@@ -319,6 +320,17 @@ git worktree remove .worktrees/pdf-export  # Optional cleanup
 - Stays in current session (no new terminal needed)
 
 **Trigger:** "Implement this using subagent-driven development"
+
+### superpowers:finishing-a-development-branch
+
+**When to use:** After implementation is complete, all tests pass, and you need to decide how to integrate the work.
+
+**What it does:**
+- Presents structured options: merge, create PR, or cleanup
+- Guides safe completion of development work
+- Ensures proper branch management
+
+**Trigger:** "I'm done with the implementation" or invoke when ready to integrate
 
 ---
 

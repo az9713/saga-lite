@@ -34,6 +34,7 @@ This project uses **Claude Code** with the **Superpowers plugin** (https://githu
 - `superpowers:using-git-worktrees` - Create isolated workspaces
 - `superpowers:executing-plans` - Run plans in worktree
 - `superpowers:subagent-driven-development` - Alternative execution approach
+- `superpowers:finishing-a-development-branch` - Upon completion (merge, PR, or cleanup)
 
 ### Worktree Location
 
